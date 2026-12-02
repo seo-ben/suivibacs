@@ -14,19 +14,13 @@ class TubTrackingTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_seeder_loads_four_orders_with_14_tubs_remaining(): void
+    public function test_seeder_only_creates_users_without_sample_orders(): void
     {
         $this->seed(DatabaseSeeder::class);
 
-        $orders = TubOrder::with('items.deliveryItems')->get();
-        $this->assertCount(4, $orders);
-
-        $ordered = $orders->sum(fn (TubOrder $o) => $o->total_ordered);
-        $delivered = $orders->sum(fn (TubOrder $o) => $o->total_delivered);
-
-        $this->assertEquals(43, $ordered);
-        $this->assertEquals(29, $delivered);
-        $this->assertEquals(14, $ordered - $delivered);
+        $this->assertDatabaseHas('users', ['email' => 'bacsadmin@glaceroyale.com']);
+        $this->assertDatabaseHas('users', ['email' => 'chocolatte@glaceroyale.com']);
+        $this->assertEquals(0, TubOrder::count());
     }
 
     public function test_full_tub_tracking_workflow_and_overdelivery_rejection(): void
