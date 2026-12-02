@@ -14,21 +14,23 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        User::whereIn('email', ['admin@suivibacs.local', 'chocolatte@suivibacs.local'])->delete();
+
         $admin = User::updateOrCreate(
-            ['email' => 'admin@suivibacs.local'],
+            ['email' => 'bacsadmin@glaceroyale.com'],
             [
                 'name' => 'Glace Royale Admin',
                 'role' => 'admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Bacs@2026!Glace'),
             ]
         );
 
         User::updateOrCreate(
-            ['email' => 'chocolatte@suivibacs.local'],
+            ['email' => 'chocolatte@glaceroyale.com'],
             [
                 'name' => 'Choco-Latte',
                 'role' => 'client',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Choco@2026!Bacs'),
             ]
         );
 
