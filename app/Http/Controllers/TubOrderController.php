@@ -142,6 +142,7 @@ class TubOrderController extends Controller
             'client_name' => ['nullable', 'string', 'max:120'],
             'ordered_at' => ['required', 'date'],
             'is_paid' => ['nullable', 'boolean'],
+            'payment_method' => ['nullable', 'in:especes,carte_bancaire,mixx,flooz'],
             'amount_fcfa' => ['nullable', 'numeric', 'min:0'],
             'ticket_number' => ['nullable', 'string', 'max:100'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -153,12 +154,14 @@ class TubOrderController extends Controller
 
         $order = DB::transaction(function () use ($validated, $request) {
             $nextNumber = ((int) TubOrder::lockForUpdate()->max('order_number')) + 1;
+            $isPaid = $request->boolean('is_paid');
 
             $order = TubOrder::create([
                 'order_number' => $nextNumber,
                 'client_name' => ($validated['client_name'] ?? null) ?: 'Choco-Latte',
                 'ordered_at' => $validated['ordered_at'],
-                'is_paid' => $request->boolean('is_paid'),
+                'is_paid' => $isPaid,
+                'payment_method' => $isPaid ? (($validated['payment_method'] ?? null) ?: null) : null,
                 'amount_fcfa' => $validated['amount_fcfa'] ?? null,
                 'ticket_number' => ($validated['ticket_number'] ?? null) ?: null,
                 'notes' => ($validated['notes'] ?? null) ?: null,
@@ -261,12 +264,16 @@ class TubOrderController extends Controller
     {
         $validated = $request->validate([
             'is_paid' => ['nullable', 'boolean'],
+            'payment_method' => ['nullable', 'in:especes,carte_bancaire,mixx,flooz'],
             'amount_fcfa' => ['nullable', 'numeric', 'min:0'],
             'ticket_number' => ['nullable', 'string', 'max:100'],
         ]);
 
+        $isPaid = $request->boolean('is_paid');
+
         $order->update([
-            'is_paid' => $request->boolean('is_paid'),
+            'is_paid' => $isPaid,
+            'payment_method' => $isPaid ? (($validated['payment_method'] ?? null) ?: null) : null,
             'amount_fcfa' => $validated['amount_fcfa'] ?? null,
             'ticket_number' => ($validated['ticket_number'] ?? null) ?: null,
         ]);
@@ -303,7 +310,7 @@ class TubOrderController extends Controller
             'userName'
         ))->setPaper('a4', 'portrait');
 
-        return $pdf->download('Suivi_Bacs_ChocoLatte_' . date('Y-m-d') . '.pdf');
+        return $pdf->download('Rapport_Gestion_Commandes_' . date('Y-m-d') . '.pdf');
     }
 
     public function exportOrderPdf(Request $request, TubOrder $order): Response

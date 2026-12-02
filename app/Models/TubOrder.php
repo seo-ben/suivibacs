@@ -8,11 +8,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TubOrder extends Model
 {
+    public const PAYMENT_METHODS = [
+        'especes' => 'Espèces',
+        'carte_bancaire' => 'Carte bancaire',
+        'mixx' => 'Mixx',
+        'flooz' => 'Flooz',
+    ];
+
     protected $fillable = [
         'order_number',
         'client_name',
         'ordered_at',
         'is_paid',
+        'payment_method',
         'amount_fcfa',
         'ticket_number',
         'notes',
@@ -62,5 +70,14 @@ class TubOrder extends Model
     public function getIsSettledAttribute(): bool
     {
         return $this->total_remaining === 0 && $this->total_ordered > 0;
+    }
+
+    public function getPaymentMethodLabelAttribute(): ?string
+    {
+        if (!$this->payment_method) {
+            return null;
+        }
+
+        return self::PAYMENT_METHODS[$this->payment_method] ?? $this->payment_method;
     }
 }

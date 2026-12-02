@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Suivi des Bacs Choco-Latte</title>
+    <title>Rapport de Gestion des Commandes — Choco-Latte</title>
     <style>
         body { font-family: DejaVu Sans, sans-serif; font-size: 10px; color: #1e293b; }
         h1 { font-size: 16px; margin: 0 0 3px 0; color: #0f172a; }
@@ -20,7 +20,7 @@
     </style>
 </head>
 <body>
-    <h1>État récapitulatif des bacs — Choco-Latte</h1>
+    <h1>Rapport de Gestion des Commandes — Choco-Latte</h1>
     <div class="meta">Édité le {{ now()->format('d/m/Y à H:i') }} par {{ $userName }}</div>
 
     <table class="summary">
@@ -77,7 +77,8 @@
                     <td class="center"><strong>{{ $order->total_remaining }}</strong></td>
                     <td>
                         {{ $order->is_paid ? 'Payée' : 'Non payée' }}
-                        @if ($order->amount_fcfa) ({{ number_format($order->amount_fcfa, 0, ',', ' ') }} F) @endif
+                        @if ($order->is_paid && $order->payment_method_label) ({{ $order->payment_method_label }}) @endif
+                        @if ($order->amount_fcfa) <br>{{ number_format($order->amount_fcfa, 0, ',', ' ') }} F @endif
                         @if ($order->ticket_number) <br>Ticket {{ $order->ticket_number }} @endif
                     </td>
                 </tr>

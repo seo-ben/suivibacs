@@ -31,6 +31,15 @@
                     </label>
                 </div>
                 <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Mode de paiement</label>
+                    <select name="payment_method" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                        <option value="">— Non précisé —</option>
+                        @foreach (\App\Models\TubOrder::PAYMENT_METHODS as $key => $label)
+                            <option value="{{ $key }}">{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Notes</label>
                     <input type="text" name="notes" placeholder="Optionnel" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                 </div>

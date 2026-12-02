@@ -72,6 +72,9 @@
                             <span class="px-2 py-0.5 rounded-full font-semibold {{ $order->is_paid ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800' }}">
                                 {{ $order->is_paid ? 'Payée' : 'Non payée' }}
                             </span>
+                            @if ($order->is_paid && $order->payment_method_label)
+                                <span class="ml-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">{{ $order->payment_method_label }}</span>
+                            @endif
                             @if ($order->amount_fcfa)
                                 <span class="ml-1.5 font-semibold text-slate-700">{{ number_format($order->amount_fcfa, 0, ',', ' ') }} FCFA</span>
                             @endif
@@ -139,6 +142,9 @@
                             <td class="px-4 py-3 text-xs">
                                 @if ($order->is_paid)
                                     <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Payée</span>
+                                    @if ($order->payment_method_label)
+                                        <span class="ml-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">{{ $order->payment_method_label }}</span>
+                                    @endif
                                 @else
                                     <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Non payée</span>
                                 @endif

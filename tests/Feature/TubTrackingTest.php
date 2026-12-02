@@ -32,6 +32,7 @@ class TubTrackingTest extends TestCase
                 'client_name' => 'Choco-Latte',
                 'ordered_at' => '2026-12-01',
                 'is_paid' => '1',
+                'payment_method' => 'mixx',
                 'amount_fcfa' => 90000,
                 'ticket_number' => '125200',
                 'items' => [
@@ -42,6 +43,8 @@ class TubTrackingTest extends TestCase
 
         $order = TubOrder::firstOrFail();
         $this->assertEquals(1, $order->order_number);
+        $this->assertEquals('mixx', $order->payment_method);
+        $this->assertEquals('Mixx', $order->payment_method_label);
         $item = $order->items()->firstOrFail();
 
         // Livraison supérieure au reste -> refusée

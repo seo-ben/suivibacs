@@ -38,6 +38,9 @@
             <div class="text-lg font-bold mt-1 {{ $order->is_paid ? 'text-emerald-600' : 'text-amber-600' }}">
                 {{ $order->is_paid ? 'Payée' : 'Non payée' }}
             </div>
+            @if ($order->is_paid && $order->payment_method_label)
+                <div class="text-xs font-semibold text-slate-700">{{ $order->payment_method_label }}</div>
+            @endif
             @if ($order->amount_fcfa)
                 <div class="text-xs text-slate-500">{{ number_format($order->amount_fcfa, 0, ',', ' ') }} FCFA</div>
             @endif
@@ -121,6 +124,15 @@
                     <input type="checkbox" name="is_paid" value="1" @checked($order->is_paid) class="rounded border-slate-300 text-sky-600">
                     Commande payée
                 </label>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Mode de paiement</label>
+                    <select name="payment_method" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                        <option value="">— Non précisé —</option>
+                        @foreach (\App\Models\TubOrder::PAYMENT_METHODS as $key => $label)
+                            <option value="{{ $key }}" @selected($order->payment_method === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Montant (FCFA)</label>
                     <input type="number" min="0" step="1" name="amount_fcfa" value="{{ $order->amount_fcfa }}"

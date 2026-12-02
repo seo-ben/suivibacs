@@ -20,7 +20,8 @@
     <div class="meta">
         Date commande : {{ $order->ordered_at->format('d/m/Y') }}
         • Paiement : {{ $order->is_paid ? 'Payée' : 'Non payée' }}
-        @if ($order->amount_fcfa) ({{ number_format($order->amount_fcfa, 0, ',', ' ') }} FCFA) @endif
+        @if ($order->is_paid && $order->payment_method_label) ({{ $order->payment_method_label }}) @endif
+        @if ($order->amount_fcfa) — {{ number_format($order->amount_fcfa, 0, ',', ' ') }} FCFA @endif
         @if ($order->ticket_number) • Ticket : {{ $order->ticket_number }} @endif
         <br>Édité le {{ now()->format('d/m/Y à H:i') }} par {{ $userName }}
     </div>
